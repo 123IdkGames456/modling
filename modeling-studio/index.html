@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111318">
+<title>Modling Studio — 3D Modeler</title><link rel="stylesheet" href="./styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">M</span><span>MODLING <b>STUDIO</b></span></a>
+  <nav class="menus"><button data-menu="file">File</button><button data-menu="edit">Edit</button><button data-menu="add">Add</button><button data-menu="mesh">Mesh</button><button data-menu="view">View</button><button data-menu="help">Help</button></nav>
+  <div class="top-actions"><span class="save-state" id="save-state">● Ready</span><button class="btn subtle" id="save-project">Save project</button><button class="btn primary" id="export-fbx">Export FBX ↗</button></div>
+</header>
+<div class="workspace">
+  <aside class="left-panel panel">
+    <div class="panel-heading"><div><span class="eyebrow">WORKSPACE</span><h2>Toolbox</h2></div><span class="count" id="tool-count">0 tools</span></div>
+    <div class="tool-search"><span>⌕</span><input id="tool-search" placeholder="Search 100+ tools…" autocomplete="off"><kbd>/</kbd></div>
+    <div class="mode-switch"><button class="mode active" data-mode="object">Object</button><button class="mode" data-mode="edit">Edit</button><button class="mode" data-mode="paint">Paint</button></div>
+    <div id="tool-groups" class="tool-groups"></div>
+    <div class="panel-foot"><span class="green-dot"></span><span id="tool-status">Select a tool to get started</span></div>
+  </aside>
+  <main class="viewport-wrap">
+    <div class="viewport-toolbar"><div class="view-tabs"><button class="view-tab active">Perspective</button><button class="view-tab" id="toggle-grid">Grid <span>⌄</span></button></div>
+      <div class="viewport-tools"><button class="icon-btn active" id="move-tool" title="Move (W)">↔</button><button class="icon-btn" id="rotate-tool" title="Rotate (E)">⟳</button><button class="icon-btn" id="scale-tool" title="Scale (R)">⤢</button><i></i><button class="icon-btn" id="frame-tool" title="Frame selected (F)">⌗</button><button class="icon-btn" id="camera-help" title="Camera controls">?</button></div>
+    </div>
+    <div id="viewport"><canvas id="scene-canvas"></canvas>
+      <div class="axis-widget"><span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span></div>
+      <div class="center-hint" id="center-hint"><div class="hint-orbit">◉</div><b>Your 3D workspace</b><span>Add a primitive or open a project to begin.</span><button id="add-first-cube">＋ Add cube</button></div>
+      <div class="viewport-toast" id="viewport-toast"></div><div class="selection-label" id="selection-label">No selection</div>
+    </div>
+    <div class="viewport-footer"><span id="coord-readout">X 0.00&nbsp;&nbsp; Y 0.00&nbsp;&nbsp; Z 0.00</span><span id="camera-readout">Perspective · 50mm</span><span id="interaction-readout">LMB select · RMB + WASD fly · MMB pan</span></div>
+    <section class="timeline"><div class="timeline-title"><span class="eyebrow">SCENE</span><b>Objects</b></div><div class="object-strip" id="object-strip"><span class="empty-strip">No objects yet</span></div><div class="timeline-meta" id="scene-stats">0 objects · 0 vertices · 0 faces</div></section>
+  </main>
+  <aside class="right-panel panel">
+    <div class="panel-heading"><div><span class="eyebrow">PROPERTIES</span><h2>Inspector</h2></div><span class="inspector-dot"></span></div>
+    <div class="inspector-tabs"><button class="active" data-tab="object">Object</button><button data-tab="material">Material</button><button data-tab="texture">Texture</button></div>
+    <div id="inspector-content" class="inspector-content"><div class="empty-inspector"><div>◇</div><b>Nothing selected</b><span>Choose an object in the viewport or scene list to edit its properties.</span></div></div>
+    <div class="texture-preview"><div class="section-title"><span>ACTIVE TEXTURE</span><span>1024 × 1024</span></div><canvas id="texture-preview-canvas" width="256" height="256"></canvas><button class="btn subtle full" id="export-texture">Export texture PNG</button></div>
+  </aside>
+</div>
+<footer class="statusbar"><div><span class="green-dot"></span><span id="status-message">Modling Studio is ready</span></div><div class="status-shortcuts"><span><kbd>W</kbd> Move</span><span><kbd>E</kbd> Rotate</span><span><kbd>R</kbd> Scale</span><span><kbd>Tab</kbd> Edit mode</span><span><kbd>Ctrl E</kbd> Extrude face</span></div><div class="version">WEB 3D EDITOR</div></footer>
+</div>
+<div class="modal-backdrop hidden" id="help-modal"><div class="modal">
+  <div class="modal-head"><div><span class="eyebrow">QUICK REFERENCE</span><h2>Navigation & shortcuts</h2></div><button class="close-modal" data-close>×</button></div>
+  <div class="help-grid">
+    <div><kbd>RMB</kbd><b> + WASD</b><span>Fly camera · move mouse to look</span></div><div><kbd>MMB</kbd><span>Pan camera</span></div><div><kbd>Alt</kbd> + <kbd>LMB</kbd><span>Orbit around focus</span></div><div><kbd>Wheel</kbd><span>Zoom in / out</span></div>
+    <div><kbd>W</kbd> / <kbd>E</kbd> / <kbd>R</kbd><span>Move / Rotate / Scale gizmo</span></div><div><kbd>Tab</kbd><span>Toggle Edit mode</span></div><div><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd><span>Vertex / Edge / Face selection</span></div><div><kbd>Ctrl</kbd> + <kbd>E</kbd><span>Extrude selected face</span></div><div><kbd>Ctrl</kbd> + <kbd>Z</kbd><span>Undo · Ctrl + Shift + Z redo</span></div><div><kbd>Ctrl</kbd> + <kbd>D</kbd><span>Duplicate selected object</span></div><div><kbd>F</kbd><span>Frame selected object</span></div><div><kbd>Delete</kbd><span>Delete selection</span></div>
+  </div>
+  <p class="help-note">Default navigation follows Unity Scene View conventions: RMB + WASD to fly. Switch to LMB camera-look if you prefer; while enabled, LMB selection and painting are temporarily unavailable.</p>
+  <button class="btn subtle" id="toggle-look-button">Use LMB for camera look</button> <button class="btn primary" data-close>Got it</button>
+</div></div>
+<input type="file" id="project-file" accept=".json,.modling" hidden>
+</body></html>
