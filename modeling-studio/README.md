@@ -30,7 +30,7 @@ Serve this folder with a local static web server and open its index page. The ed
 | Delete | Delete selected object |
 
 ## Implementation notes
-This initial milestone uses Three.js 0.170.0 from jsDelivr and its FBXExporter. Mesh editing operates on triangle faces, so it is a functional starting point rather than a complete ProBuilder replacement. Painting uses each geometry's UV coordinates.
+This initial milestone uses Three.js 0.170.0 from jsDelivr. FBX export uses the pinned `@needle-tools/fbx-exporter` ESM build, with `fflate` supplied through the import map. Mesh editing operates on triangle faces, so it is a functional starting point rather than a complete ProBuilder replacement. Painting uses each geometry's UV coordinates.
 
 ## Interaction references
 - Unity Scene View navigation: https://docs.unity3d.com/Manual/SceneViewNavigation.html
