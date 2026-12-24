@@ -1,68 +1,34 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="theme-color" content="#10151e" />
-<title>Modling Studio — 3D Modeling</title>
-<link rel="stylesheet" href="styles.css" />
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta http-equiv="refresh" content="0; url=./modeling-studio/">
+  <title>Modling Studio</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101116;color:#f4f2fa}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#28213c 0,transparent 55%),#101116}
+    main{width:min(620px,100%);padding:clamp(28px,6vw,56px);border:1px solid #34313f;border-radius:24px;background:linear-gradient(145deg,#1c1a24,#17171e);box-shadow:0 28px 90px #0008;text-align:center}
+    .mark{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 22px;border-radius:17px;background:linear-gradient(145deg,#a78bfa,#7654db);font-size:30px;font-weight:900;color:white;box-shadow:0 10px 30px #8b5cf655}
+    .eyebrow{margin:0 0 12px;color:#a78bfa;font-size:12px;font-weight:800;letter-spacing:.18em}
+    h1{margin:0;font-size:clamp(30px,6vw,46px);letter-spacing:-.045em}
+    p{margin:14px auto 28px;max-width:430px;color:#aaa6b7;line-height:1.65}
+    a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:#8b6cf0;color:white;text-decoration:none;font-weight:750;transition:transform .18s,background .18s}
+    a:hover{background:#9b80f5;transform:translateY(-2px)}
+    .note{margin-top:20px;color:#777384;font-size:12px}
+  </style>
+  <script>window.location.replace("./modeling-studio/");</script>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><div class="brand-mark">M</div><div>MODLING<small>MODEL STUDIO</small></div></div>
-  <input id="projectName" class="project-name" value="Untitled Model" aria-label="Project name" />
-  <div class="top-actions">
-    <button id="newProject" class="optional">New</button><button id="saveProject">Save <span class="shortcut">Ctrl S</span></button><button id="undoBtn" title="Undo">↶</button><button id="redoBtn" title="Redo">↷</button>
-    <span class="spacer"></span>
-    <button id="allTools" class="optional">All tools <span id="toolCount" class="shortcut">120+</span></button>
-    <button id="importBtn" class="optional">Import</button><button id="exportObj" class="optional">OBJ</button><button id="exportFbx" class="primary">Export FBX</button>
-    <input id="fileInput" type="file" accept=".json,.obj,.glb" hidden />
-  </div>
-</header>
-<main class="workspace">
-  <nav class="rail" aria-label="Main tools">
-    <button id="selectTool" class="active" title="Select (Q)">⌖</button><button id="moveTool" title="Move (W)">✥</button><button id="rotateTool" title="Rotate (E)">⟳</button><button id="scaleTool" title="Scale (R)">⤢</button>
-    <div class="divider" style="width:30px"></div>
-    <button id="paintTool" title="Texture paint (B)">✎</button><button id="shapeTool" title="Create shapes">⬡</button><button id="catalogTool" title="All tools">☷</button>
-    <div class="rail-spacer"></div><button id="helpTool" title="Shortcuts and help">?</button>
-  </nav>
-  <aside class="left-panel">
-    <section class="section">
-      <div class="panel-title">Selection mode <span class="kbd">G</span></div>
-      <div class="mode-grid"><button data-mode="object" class="active">Object</button><button data-mode="vertex">Vertex</button><button data-mode="edge">Edge</button><button data-mode="face">Face</button></div>
-    </section>
-    <section class="section">
-      <div class="panel-title">Create mesh <span class="kbd">Ctrl K</span></div>
-      <div class="btn-grid"><button data-create="Box">▣ &nbsp;Cube</button><button data-create="Sphere">● &nbsp;Sphere</button><button data-create="Plane">▱ &nbsp;Plane</button><button data-create="Cylinder">⬭ &nbsp;Cylinder</button><button data-create="Cone">△ &nbsp;Cone</button><button data-create="Torus">◎ &nbsp;Torus</button><button data-create="Prism">⬡ &nbsp;Prism</button><button data-create="Pyramid">◇ &nbsp;Pyramid</button></div>
-    </section>
-    <section class="section">
-      <div class="panel-title">Geometry actions</div>
-      <div class="btn-grid"><button data-action="extrude">Extrude <span class="shortcut">Ctrl E</span></button><button data-action="inset">Inset face</button><button data-action="subdivide">Subdivide</button><button data-action="bevel">Bevel</button><button data-action="duplicateFace">Duplicate face</button><button data-action="deleteFace">Delete face</button><button data-action="flipNormals">Flip normals</button><button data-action="weld">Weld vertices</button></div>
-    </section>
-    <section class="section">
-      <div class="panel-title">Transform</div>
-      <div class="tool-row"><button data-transform="translate">Move</button><button data-transform="rotate">Rotate</button><button data-transform="scale">Scale</button></div>
-      <div class="field-row"><label for="snapToggle">Grid snapping</label><input id="snapToggle" type="checkbox" /></div>
-      <div class="field"><label>Snap increment</label><input id="snapValue" type="number" value="0.5" min="0.001" step="0.1" style="width:100%" /></div>
-    </section>
-    <section class="section paint-controls" id="paintPanel">
-      <div class="panel-title">Texture paint</div>
-      <div class="field"><label>Brush</label><select id="brushType"><option value="paint">Paint</option><option value="erase">Erase</option><option value="soft">Soft brush</option><option value="hard">Hard brush</option></select></div>
-      <div class="color-row field"><input type="color" id="brushColor" value="#e56c42"/><input type="text" id="brushHex" value="#e56c42" /></div>
-      <div class="slider-row"><input id="brushSize" type="range" min="2" max="180" value="34"/><output id="brushSizeOut">34 px</output></div>
-      <div class="slider-row"><input id="brushOpacity" type="range" min="5" max="100" value="85"/><output id="brushOpacityOut">85%</output></div>
-      <div class="tool-row"><button id="fillTexture">Fill</button><button id="clearTexture">Clear</button><button id="downloadTexture">Save PNG</button></div>
-      <p class="empty-note">Paint directly onto the model. The brush follows the mesh UV coordinates. Export the texture separately as PNG.</p>
-    </section>
-    <section class="section">
-      <div class="panel-title">Scene objects <button id="addPrimitiveSmall" title="Add cube">＋</button></div>
-      <div class="outliner" id="outliner"></div>
-    </section>
-    <section><div class="panel-title">Quick actions</div><div class="tool-row"><button id="duplicateObj">Duplicate</button><button id="deleteObj" class="danger">Delete</button><button id="focusObj">Focus</button></div></section>
-  </aside>
-  <section class="canvas-wrap" id="canvasWrap">
-    <canvas id="viewport" class="viewport" tabindex="0" aria-label="3D modeling viewport"></canvas>
-    <div class="viewport-hud"><div class="hud-pill" id="modeLabel">OBJECT MODE · PERSPECTIVE</div><div class="hud-pill hud-right"><span id="cameraLabel">CAMERA READY</span><span>·</span><span id="meshStats">0 V / 0 F</span></div><div class="hud-pill hud-bottom"><span><b>RMB</b> Fly · <b>WUstnclad="downlutton id="downl
+  <main>
+    <div class="mark" aria-hidden="true">M</div>
+    <p class="eyebrow">MODELING WORKSPACE</p>
+    <h1>Welcome to Modling Studio</h1>
+    <p>Opening your 3D workspace with modeling tools, a scene view, and a dedicated inspector.</p>
+    <a href="./modeling-studio/">Open Studio</a>
+    <div class="note">If the workspace does not open automatically, use the button above.</div>
+  </main>
+</body>
+</html>
