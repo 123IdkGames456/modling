@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111318">
 <title>Modling Studio — 3D Modeler</title><link rel="stylesheet" href="./styles.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","@needle-tools/fbx-exporter":"https://cdn.jsdelivr.net/npm/@needle-tools/fbx-exporter@0.1.0/dist/index.js","fflate":"https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","@needle-tools/fbx-exporter":"https://cdn.jsdelivr.net/gh/needle-tools/three-fbx-exporter@fdb1baad45fbab1dc2f4dd7b058d2511c4394c83/package/dist/index.js","fflate":"https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js"}}</script>
 </head>
 <body>
 <div class="app">
@@ -51,4 +51,5 @@
   <button class="btn subtle" id="toggle-look-button">Use LMB for camera look</button> <button class="btn primary" data-close>Got it</button>
 </div></div>
 <input type="file" id="project-file" accept=".json,.modling" hidden>
+<script type="module" src="./app.js"></script>
 </body></html>
